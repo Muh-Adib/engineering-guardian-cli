@@ -4,7 +4,7 @@ import { extname, join, relative, resolve, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 
 import { detectProjectProfile } from '../discovery/project-profile.js';
-import type { Confidence, Finding, GuardianRule, ProjectProfile, RuleContext, Severity } from './types.js';
+import type { Confidence, Finding, GuardianRule, ProjectProfile, RuleContext, Severity } from '../core/types.js';
 
 const DEFAULT_EXCLUSIONS = ['node_modules', '.next', 'dist', 'build', 'coverage', '.git', '.guardian'];
 const SOURCE_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs']);
@@ -219,7 +219,7 @@ function isWithinProjectRoot(root: string, target: string): boolean {
 }
 
 function traverse(root: string, current: string, exclusions: string[], results: string[]): void {
-  let entries: ReturnType<typeof readdirSync>;
+  let entries: import('node:fs').Dirent<string>[];
   try {
     entries = readdirSync(current, { withFileTypes: true });
   } catch {
