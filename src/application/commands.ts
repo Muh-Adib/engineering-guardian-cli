@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { loadConfig } from '../core/config.js';
@@ -92,7 +92,7 @@ export function initProject(cwd = process.cwd()) {
   const agentsPath = resolve(cwd, 'AGENTS.md');
 
   if (!existsSync(resolve(cwd, '.guardian'))) {
-    require('node:fs').mkdirSync(resolve(cwd, '.guardian'), { recursive: true });
+    mkdirSync(resolve(cwd, '.guardian'), { recursive: true });
   }
   if (!existsSync(configPath)) {
     writeFileSync(configPath, `${JSON.stringify(loadConfig(cwd), null, 2)}\n`, 'utf8');
