@@ -19,14 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      # Generate candidate lock only on Linux until reviewed and committed.
-      - if: matrix.os == 'ubuntu-latest'
-        run: |
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          node --input-type=module -e "import {readFileSync} from 'node:fs'; console.log('EG_LOCK_BEGIN'); console.log(readFileSync('package-lock.json','utf8')); console.log('EG_LOCK_END');"
-          npm view engineering-guardian name --fetch-retries=0 || true
-          npm view @muh-adib/engineering-guardian name --fetch-retries=0 || true
-      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run lint
       - run: npm test
       - run: npm run build
