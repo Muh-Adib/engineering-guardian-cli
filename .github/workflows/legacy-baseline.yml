@@ -20,6 +20,9 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Audit locked dependencies (including development)
+        if: matrix.os == 'ubuntu-latest'
+        run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm test
       - run: npm run build
