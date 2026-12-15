@@ -1,0 +1,28 @@
+name: Legacy baseline checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Temporary baseline only: the legacy repository has no lockfile.
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: node dist/index.js --help
+      - run: node --input-type=module -e "import {mkdtempSync,rmSync,existsSync} from 'node:fs'; import {tmpdir} from 'node:os'; import {join,resolve} from 'node:path'; import {execFileSync} from 'node:child_process'; import assert from 'node:assert/strict'; const cli=resolve('dist/index.js'); const dir=mkdtempSync(join(tmpdir(),'eg-cli-')); try {execFileSync(process.execPath,[cli,'init'],{cwd:dir,stdio:'inherit'}); assert(existsSync(join(dir,'.guardian','config.json'))); assert(existsSync(join(dir,'AGENTS.md'))); } finally {rmSync(dir,{recursive:true,force:true});}"
