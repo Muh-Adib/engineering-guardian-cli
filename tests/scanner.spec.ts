@@ -45,6 +45,19 @@ describe('deterministic scanner', () => {
     } finally { rmSync(cwd, { recursive: true, force: true }); }
   });
 
+  it('scans root and nested source files when the requested path is dot', () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'guardian-'));
+    try {
+      mkdirSync(join(cwd, 'src'));
+      mkdirSync(join(cwd, 'node_modules'));
+      for (const file of ['root.ts', 'src/nested.ts', 'node_modules/ignored.ts']) {
+        writeFileSync(join(cwd, file), 'try { work(); } catch {}');
+      }
+      const findings = runDeterministicScan({ cwd, files: ['.'] });
+      expect(findings.map(f => f.location.file)).toEqual(['root.ts', 'src/nested.ts']);
+    } finally { rmSync(cwd, { recursive: true, force: true }); }
+  });
+
   it('formats JSON with summary and gate data', () => {
     const findings = runDeterministicScan({ cwd: process.cwd(), files: [] });
     const summary = summarize(findings);

@@ -275,7 +275,7 @@ function resolveRequestedFiles(cwd: string, requestedPaths: string[]): string[] 
     if (stat.isDirectory()) {
       const base = relative(root, absolute).replace(/\\/g, '/');
       for (const file of listFiles(root)) {
-        if (file === base || file.startsWith(`${base}/`)) {
+        if (base === '' || file === base || file.startsWith(`${base}/`)) {
           resolved.add(file);
         }
       }
