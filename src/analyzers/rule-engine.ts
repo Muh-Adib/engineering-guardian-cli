@@ -61,6 +61,12 @@ function matchesPattern(file: string, pattern: string): boolean {
   return expandBraces(normalizedPattern).some((candidate) => globToRegExp(candidate).test(normalizedFile));
 }
 
+function evidenceOccurrence(counts: Map<string, number>, evidence: string): number {
+  const occurrence = counts.get(evidence) ?? 0;
+  counts.set(evidence, occurrence + 1);
+  return occurrence;
+}
+
 function makeFinding(input: {
   ruleId: string;
   file: string;
@@ -116,6 +122,7 @@ export function createRuleEngine(): GuardianRule[] {
       defaultSeverity: 'P1',
       analyze: ({ filePath, content }) => {
         const findings: Finding[] = [];
+        const occurrences = new Map<string, number>();
         const catchPattern = /\bcatch\s*(?:\([^)]*\))?\s*\{/g;
         let match: RegExpExecArray | null;
         while ((match = catchPattern.exec(content)) !== null) {
@@ -130,7 +137,7 @@ export function createRuleEngine(): GuardianRule[] {
             content,
             offset: match.index,
             evidence: content.slice(match.index, closingBraceIndex + 1),
-            occurrence: findings.length,
+            occurrence: evidenceOccurrence(occurrences, content.slice(match.index, closingBraceIndex + 1)),
             title: 'Empty catch block',
             description: 'The catch block discards the caught error without handling or propagating it.',
             severity: 'P1',
@@ -150,6 +157,7 @@ export function createRuleEngine(): GuardianRule[] {
       defaultSeverity: 'P2',
       analyze: ({ filePath, content }) => {
         const findings: Finding[] = [];
+        const occurrences = new Map<string, number>();
         const assertionPattern = /\bas\s+unknown\s+as\s+[A-Za-z_$][\w$]*(?:\s*<[^;\n]+>)?(?:\[\])?/g;
         let match: RegExpExecArray | null;
         while ((match = assertionPattern.exec(content)) !== null) {
@@ -159,7 +167,7 @@ export function createRuleEngine(): GuardianRule[] {
             content,
             offset: match.index,
             evidence: match[0],
-            occurrence: findings.length,
+            occurrence: evidenceOccurrence(occurrences, match[0]),
             title: 'Suspicious double type assertion',
             description: 'Casting through unknown bypasses TypeScript compatibility checks.',
             severity: 'P2',
@@ -180,6 +188,7 @@ export function createRuleEngine(): GuardianRule[] {
       analyze: ({ filePath, content, project }) => {
         if (!project.prismaVersion) return [];
         const findings: Finding[] = [];
+        const occurrences = new Map<string, number>();
         const loopPattern = /\b(?:for|while)\s*\([^)]*\)\s*\{/g;
         let loopMatch: RegExpExecArray | null;
         while ((loopMatch = loopPattern.exec(content)) !== null) {
@@ -196,7 +205,7 @@ export function createRuleEngine(): GuardianRule[] {
             content,
             offset: openingBraceIndex + 1 + callMatch.index,
             evidence: callMatch[0],
-            occurrence: findings.length,
+            occurrence: evidenceOccurrence(occurrences, callMatch[0]),
             title: 'Prisma query inside a loop candidate',
             description: 'A Prisma Client query appears inside a loop and may issue one database round trip per iteration.',
             severity: 'P2',
