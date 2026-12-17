@@ -1,0 +1,104 @@
+# Dependency provenance inventory
+
+Candidate lock generated and tested in [CI job 152936216253](https://github.com/Muh-Adib/engineering-guardian-cli/actions/runs/49654559913/job/152936216253), source head e1e6d5d64f081dc93c0f3e27e74066835a52a146. Lockfile v3; 94 non-root entries, all with npm registry HTTPS URLs and SHA-512 integrity metadata. Candidate Linux lint, 9 tests, build and npm audit passed (0 vulnerabilities); committed-head matrix must be rerun. Metadata is not upstream license clearance.
+
+License counts: MIT: 77, Apache-2.0: 3, MPL-2.0: 12, ISC: 1, BSD-3-Clause: 1.
+
+| Lock path | Version | License | Dev | Optional |
+| --- | --- | --- | --- | --- |
+| node_modules/@esbuild/aix-ppc64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/android-arm | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/android-arm64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/android-x64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/darwin-arm64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/darwin-x64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/freebsd-arm64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/freebsd-x64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/linux-arm | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/linux-arm64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/linux-ia32 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/linux-loong64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/linux-mips64el | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/linux-ppc64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/linux-riscv64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/linux-s390x | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/linux-x64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/netbsd-arm64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/netbsd-x64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/openbsd-arm64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/openbsd-x64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/openharmony-arm64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/sunos-x64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/win32-arm64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/win32-ia32 | 0.28.2 | MIT | yes | yes |
+| node_modules/@esbuild/win32-x64 | 0.28.2 | MIT | yes | yes |
+| node_modules/@jridgewell/resolve-uri | 3.1.3 | MIT | yes | no |
+| node_modules/@jridgewell/sourcemap-codec | 1.6.0 | MIT | yes | no |
+| node_modules/@jridgewell/trace-mapping | 0.3.31 | MIT | yes | no |
+| node_modules/@oxc-project/types | 0.162.0 | MIT | yes | no |
+| node_modules/@rolldown/binding-android-arm-eabi | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-android-arm64 | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-darwin-arm64 | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-darwin-x64 | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-freebsd-x64 | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-linux-arm-gnueabihf | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-linux-arm64-gnu | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-linux-arm64-musl | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-linux-ppc64-gnu | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-linux-s390x-gnu | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-linux-x64-gnu | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-linux-x64-musl | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-openharmony-arm64 | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-wasm32-wasi | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-win32-arm64-msvc | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/binding-win32-x64-msvc | 1.5.0 | MIT | yes | yes |
+| node_modules/@rolldown/pluginutils | 1.1.2 | MIT | yes | no |
+| node_modules/@types/chai | 5.2.3 | MIT | yes | no |
+| node_modules/@types/deep-eql | 4.0.2 | MIT | yes | no |
+| node_modules/@types/estree | 1.0.11 | MIT | yes | no |
+| node_modules/@types/node | 22.20.8 | MIT | yes | no |
+| node_modules/@vitest/mocker | 5.1.2 | MIT | yes | no |
+| node_modules/@vitest/spy | 5.1.2 | MIT | yes | no |
+| node_modules/assertion-error | 2.0.1 | MIT | yes | no |
+| node_modules/chai | 6.3.0 | MIT | yes | no |
+| node_modules/commander | 12.1.0 | MIT | no | no |
+| node_modules/detect-libc | 2.1.2 | Apache-2.0 | yes | no |
+| node_modules/es-module-lexer | 2.3.2 | MIT | yes | no |
+| node_modules/esbuild | 0.28.2 | MIT | yes | no |
+| node_modules/estree-walker | 3.0.3 | MIT | yes | no |
+| node_modules/expect-type | 1.4.0 | Apache-2.0 | yes | no |
+| node_modules/fdir | 6.5.0 | MIT | yes | no |
+| node_modules/fsevents | 2.3.3 | MIT | yes | yes |
+| node_modules/lightningcss | 1.33.0 | MPL-2.0 | yes | no |
+| node_modules/lightningcss-android-arm64 | 1.33.0 | MPL-2.0 | yes | yes |
+| node_modules/lightningcss-darwin-arm64 | 1.33.0 | MPL-2.0 | yes | yes |
+| node_modules/lightningcss-darwin-x64 | 1.33.0 | MPL-2.0 | yes | yes |
+| node_modules/lightningcss-freebsd-x64 | 1.33.0 | MPL-2.0 | yes | yes |
+| node_modules/lightningcss-linux-arm-gnueabihf | 1.33.0 | MPL-2.0 | yes | yes |
+| node_modules/lightningcss-linux-arm64-gnu | 1.33.0 | MPL-2.0 | yes | yes |
+| node_modules/lightningcss-linux-arm64-musl | 1.33.0 | MPL-2.0 | yes | yes |
+| node_modules/lightningcss-linux-x64-gnu | 1.33.0 | MPL-2.0 | yes | yes |
+| node_modules/lightningcss-linux-x64-musl | 1.33.0 | MPL-2.0 | yes | yes |
+| node_modules/lightningcss-win32-arm64-msvc | 1.33.0 | MPL-2.0 | yes | yes |
+| node_modules/lightningcss-win32-x64-msvc | 1.33.0 | MPL-2.0 | yes | yes |
+| node_modules/magic-string | 1.5.0 | MIT | yes | no |
+| node_modules/nanoid | 3.3.20 | MIT | yes | no |
+| node_modules/napi-windows-process-start-time | 0.1.0 | MIT | yes | yes |
+| node_modules/obug | 3.0.0 | MIT | yes | no |
+| node_modules/picocolors | 1.1.1 | ISC | yes | no |
+| node_modules/picomatch | 4.0.7 | MIT | yes | no |
+| node_modules/postcss | 8.5.35 | MIT | yes | no |
+| node_modules/rolldown | 1.5.0 | MIT | yes | no |
+| node_modules/source-map-js | 1.3.0 | BSD-3-Clause | yes | no |
+| node_modules/std-env | 4.3.0 | MIT | yes | no |
+| node_modules/tinybench | 6.2.5 | MIT | yes | no |
+| node_modules/tinyexec | 1.5.1 | MIT | yes | no |
+| node_modules/tinyglobby | 0.2.17 | MIT | yes | no |
+| node_modules/tsx | 4.23.16 | MIT | yes | no |
+| node_modules/typescript | 5.9.3 | Apache-2.0 | yes | no |
+| node_modules/undici-types | 6.21.0 | MIT | yes | no |
+| node_modules/vite | 8.4.4 | MIT | yes | no |
+| node_modules/vitest | 5.1.2 | MIT | yes | no |
+| node_modules/why-is-node-running | 3.2.1 | MIT | yes | no |
+
+Before distribution: verify actual LICENSE/NOTICE files, including MPL-2.0 file-level obligations; retain required notices and document audit disposition. No third-party relicensing. CI audit sends dependency metadata to npm registry; no runtime network behavior introduced.

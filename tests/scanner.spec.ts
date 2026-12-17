@@ -29,6 +29,35 @@ describe('deterministic scanner', () => {
     } finally { rmSync(cwd, { recursive: true, force: true }); }
   });
 
+  it('preserves unrelated fingerprints and distinguishes identical evidence', () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'guardian-'));
+    try {
+      const file = join(cwd, 'sample.ts');
+      const unrelated = 'const a = value as unknown as Alpha;';
+      const repeated = 'const b = value as unknown as Beta;';
+      writeFileSync(file, [unrelated, repeated, repeated].join('\n'));
+      const before = runDeterministicScan({ cwd }).filter(f => f.ruleId === 'EG-002' && f.evidence.includes('Beta'));
+      expect(before).toHaveLength(2);
+      expect(new Set(before.map(f => f.id)).size).toBe(2);
+      writeFileSync(file, [repeated, repeated].join('\n'));
+      const after = runDeterministicScan({ cwd }).filter(f => f.ruleId === 'EG-002');
+      expect(after.map(f => f.id)).toEqual(before.map(f => f.id));
+    } finally { rmSync(cwd, { recursive: true, force: true }); }
+  });
+
+  it('scans root and nested source files when the requested path is dot', () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'guardian-'));
+    try {
+      mkdirSync(join(cwd, 'src'));
+      mkdirSync(join(cwd, 'node_modules'));
+      for (const file of ['root.ts', 'src/nested.ts', 'node_modules/ignored.ts']) {
+        writeFileSync(join(cwd, file), 'try { work(); } catch {}');
+      }
+      const findings = runDeterministicScan({ cwd, files: ['.'] });
+      expect(findings.map(f => f.location.file)).toEqual(['root.ts', 'src/nested.ts']);
+    } finally { rmSync(cwd, { recursive: true, force: true }); }
+  });
+
   it('formats JSON with summary and gate data', () => {
     const findings = runDeterministicScan({ cwd: process.cwd(), files: [] });
     const summary = summarize(findings);

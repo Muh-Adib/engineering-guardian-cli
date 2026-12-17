@@ -28,7 +28,7 @@ function packageVersion(pkg: Record<string, unknown>, dependencyName: string): s
 export function detectProjectProfile(cwd = process.cwd()): ProjectProfile {
   const pkgPath = resolve(cwd, 'package.json');
   const pkg = existsSync(pkgPath) ? readJson(pkgPath) : {};
-  const scripts = isObject(pkg.scripts) ? Object.fromEntries(Object.entries(pkg.scripts).filter(([, value]) => typeof value === 'string')) : {};
+  const scripts = isObject(pkg.scripts) ? Object.fromEntries(Object.entries(pkg.scripts).filter((entry): entry is [string, string] => typeof entry[1] === 'string')) : {};
 
   const prismaSchema = findPrismaSchema(cwd, pkg);
   const git = getGitState(cwd);
@@ -131,7 +131,7 @@ export function walkFiles(root: string, exclusions: string[] = []): string[] {
   const results: string[] = [];
 
   function visit(dir: string): void {
-    let entries: ReturnType<typeof readdirSync>;
+    let entries: import('node:fs').Dirent<string>[];
     try {
       entries = readdirSync(dir, { withFileTypes: true });
     } catch {
